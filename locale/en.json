@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Session context editor",
+    "description": "Right-sidebar panel listing the open session's context nodes with token and character sizes plus total context pressure. Slice or replace a single node's text, or compact a range of nodes into one durable summary node. Every edit is an in-history surface operation that preserves tool-call pairing, the system node, and compaction boundaries; the compaction action emits the shadow-price metering that keeps the context-pressure projection in sync, so projected pressure drops immediately.",
+    "detail": "docs/DETAIL.md"
+  }
+}

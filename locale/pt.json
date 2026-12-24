@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Editor de contexto da sessão",
+    "description": "Painel na lateral direita que lista os nós do contexto da sessão aberta com tamanho em tokens e caracteres e a pressão total de contexto no topo. Fatie ou substitua o texto de um único nó, ou compacte uma faixa de nós em um único nó de resumo durável. Toda edição é uma operação de superfície gravada no histórico da sessão, preservando o pareamento de tool calls, o nó de sistema e os limites de compactação; a ação de compactação emite a medição shadow-price que mantém a projeção de pressão de contexto em dia — a pressão projetada cai na hora.",
+    "detail": "docs/DETAIL.md"
+  }
+}

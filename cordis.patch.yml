@@ -1,0 +1,4 @@
+- insert:
+    - id: 'dsh-context-editor:context-editor'
+      name: 'dsh-context-editor'
+      config: {}
