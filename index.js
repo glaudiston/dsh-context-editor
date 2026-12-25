@@ -392,8 +392,22 @@ class ContextEditor extends Service {
     // compaction/prune). Without this event the replacement folds with zero
     // delta and the pressure meter never moves, no matter how much context the
     // replace shadows. The claim must name the replace's exact range.
+    // Durable open/close bracket: the session log validator (v4 relationships)
+    // requires every compaction/summary to have a matching compaction/start
+    // (same compactionId, turn equal to the open turn at that log position),
+    // closed by one compaction/end. Emitting the summary alone corrupts the
+    // log on load ("compaction/summary has no matching compaction/start").
+    const compactionId = randomUUID()
+    let openTurn = null
+    try {
+      for (const e of session.snapshotEvents()) {
+        if (e.type === 'turn/start') openTurn = e.data.turn
+        else if (e.type === 'turn/end') openTurn = null
+      }
+    } catch { openTurn = null }
+    session.append('compaction/start', { compactionId, turn: openTurn })
     const metered = session.append('compaction/summary', {
-      compactionId: randomUUID(),
+      compactionId,
       summary: [{ type: 'text', text: summary }],
       shadowedRange: { start: startSeq, end: endSeq },
       shadowedSeqs,
@@ -412,6 +426,7 @@ class ContextEditor extends Service {
       surfaceOp: { op: 'replace', startSeq, endSeq },
       sourceEventSeqs: [metered.seq, ...shadowedSeqs],
     })
+    session.append('compaction/end', { compactionId, turn: openTurn })
     const pressureAfter = this.meter()?.contextPressure(session) ?? {}
     return {
       seq: appended.seq,
